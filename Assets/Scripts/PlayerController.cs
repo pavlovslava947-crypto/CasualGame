@@ -1,36 +1,71 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rb;
-    [SerializeField] private InputAction _playerAction;
+    [SerializeField] private InputAction _moveAction;
+    [SerializeField] private InputAction _jumpAction;
+    [SerializeField] Transform[] _lines;
+    [SerializeField] private float _movementSpeed = 30f;
+    [SerializeField] private float _jumpForce = 4f;
 
     private int _currentLine = 1;
     private float _direction;
+    private bool _isGrounded;
     void OnEnable()
     {
-        _playerAction.performed += OnButtonPerformed;
+        _moveAction.Enable();
+        _jumpAction.Enable();
+        _moveAction.performed += OnMoveActionPerformed;
+        _jumpAction.performed += OnJumpActionPerformed;
     }
 
     private void OnDisable()
     {
-        _playerAction.performed -= OnButtonPerformed;
+        _moveAction.Disable();
+        _jumpAction.Disable();
+        _moveAction.performed -= OnMoveActionPerformed;
+        _jumpAction.performed -= OnJumpActionPerformed;
     }
 
-    private void OnButtonPerformed(InputAction.CallbackContext context)
+    private void OnMoveActionPerformed(InputAction.CallbackContext context)
     {
-        _direction = _playerAction.ReadValue<float>();
+        _direction = _moveAction.ReadValue<float>();
 
-        if (_currentLine < 0 || _currentLine > 2) return;
         if (_direction >= 0.1f) _currentLine++;
-        if( _direction <= 0.1f) _currentLine--;
+        if (_direction <= -0.1f) _currentLine--;
+
+        _currentLine = Mathf.Clamp(_currentLine, 0, _lines.Length - 1);
     }
 
-   
-    void Update()
+    private void OnJumpActionPerformed(InputAction.CallbackContext context)
     {
-        
+        if(_isGrounded) _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+    }
+
+
+    void FixedUpdate()
+    {
+        if (_currentLine < 0 || _currentLine > _lines.Length - 1) return;
+
+        float targetPosition = Mathf.MoveTowards(_rb.position.x, _lines[_currentLine].position.x, _movementSpeed * Time.fixedDeltaTime);
+        _rb.position = new Vector2(targetPosition, _rb.position.y);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            _isGrounded = true;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            _isGrounded = false;
+        }
     }
 }

@@ -1,15 +1,16 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TileDeleter : MonoBehaviour
 {
     public event Action TileIsDeleteing;
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (other.CompareTag("Ground"))
         {
             TileIsDeleteing?.Invoke();
-            Destroy(collision.gameObject);
+            Destroy(other.gameObject);
         }
     }
 }
