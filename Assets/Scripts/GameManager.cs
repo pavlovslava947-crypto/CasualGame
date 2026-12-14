@@ -15,8 +15,10 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
-    public void IncreaseTileSpeed(float speed)
+    public float IncreaseTileSpeed(float speed)
     {
-        _mover.IncreaseSpeed(speed);
+       float newSpeed = _mover.IncreaseSpeed(speed);
+
+        return newSpeed;
     }
 }

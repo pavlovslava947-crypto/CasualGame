@@ -1,16 +1,15 @@
+using System;
 using UnityEngine;
 
 public class HealthSystem : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public event Action PlayerDie;
+    [SerializeField] private float _deathSpeed;
 
-    // Update is called once per frame
-    void Update()
+    public void Die()
     {
-        
+        Destroy(gameObject, _deathSpeed);
+        PlayerDie?.Invoke();
     }
+   
 }

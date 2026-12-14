@@ -1,18 +1,22 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rb;
+    [SerializeField] private Collider2D _col;
     [SerializeField] private InputAction _moveAction;
     [SerializeField] private InputAction _jumpAction;
     [SerializeField] Transform[] _lines;
     [SerializeField] private float _movementSpeed = 30f;
     [SerializeField] private float _jumpForce = 4f;
+    [SerializeField] private float _jumpColdown = 0.3f;
 
     private int _currentLine = 1;
     private float _direction;
     private bool _isGrounded;
+    private Coroutine _corutine;
     void OnEnable()
     {
         _moveAction.Enable();
@@ -41,7 +45,20 @@ public class PlayerController : MonoBehaviour
 
     private void OnJumpActionPerformed(InputAction.CallbackContext context)
     {
-        if(_isGrounded) _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+        if (_isGrounded) _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+
+        if (_corutine == null) _corutine = StartCoroutine(JumpColldown());
+    }
+
+    private IEnumerator JumpColldown()
+    {
+        _col.enabled = false;
+
+        yield return new WaitForSeconds(_jumpColdown);
+
+        _col.enabled = true;
+
+        _corutine = null;
     }
 
 
