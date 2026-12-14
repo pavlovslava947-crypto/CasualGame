@@ -52,13 +52,16 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator JumpColldown()
     {
-        _col.enabled = false;
+        if (_isGrounded)
+        {
+            _col.enabled = false;
 
-        yield return new WaitForSeconds(_jumpColdown);
+            yield return new WaitForSeconds(_jumpColdown);
 
-        _col.enabled = true;
+            _col.enabled = true;
 
-        _corutine = null;
+            _corutine = null;
+        }
     }
 
 

@@ -646,7 +646,7 @@ MonoBehaviour:
   - {fileID: 1628136190}
   - {fileID: 1524503310}
   _movementSpeed: 30
-  _jumpForce: 7
+  _jumpForce: 10
   _jumpColdown: 0.78
 --- !u!70 &771505125
 CapsuleCollider2D:
@@ -749,7 +749,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.04198098, y: 0}
+  m_Offset: {x: -0.041980743, y: -2.9877565}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -759,7 +759,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 13.834427, y: 1}
+  m_Size: {x: 13.834427, y: 6.975513}
   m_EdgeRadius: 0
 --- !u!4 &1117780031
 Transform:
@@ -928,6 +928,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _mover: {fileID: 4377460540314325595, guid: 87bebe99653ff184ca70c1217745f2d7, type: 3}
+  _currentTileSpeed: 3
+  _tileMultiplier: 1.03
 --- !u!4 &1687189608
 Transform:
   m_ObjectHideFlags: 0
@@ -961,7 +963,6 @@ MonoBehaviour:
   - {fileID: 1185858513083754825, guid: ba6f8c3bb917fcb46aa219d80c63a3ba, type: 3}
   _tileDeleter: {fileID: 1914432320}
   _tileSpawnPoint: {fileID: 1175294286}
-  _tileSpeedMultiplier: 10
 --- !u!1 &1837119841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1052,8 +1053,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68c5dd4026c81064ab8c0a5542d6957d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileDeleter
-  _deleateSpeed: 2.2
-  _tilesSpeedMultiplier: 0
 --- !u!61 &1914432321
 BoxCollider2D:
   m_ObjectHideFlags: 0
