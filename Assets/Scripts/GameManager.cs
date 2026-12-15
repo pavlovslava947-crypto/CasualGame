@@ -32,7 +32,8 @@ public class GameManager : MonoBehaviour
             _playerController.EscKeyPerformed += OnEscKey;
             _healthSystem.PlayerDie += OnPlayerDie;
         }
-      
+
+        Time.timeScale = 1;
     }
 
     private void OnDisable()

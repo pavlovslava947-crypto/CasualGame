@@ -4,14 +4,16 @@ using UnityEngine;
 public class CoinsCollector : MonoBehaviour
 {
     public event Action<int> CoinsAmountChanged;
-    private int Coins;
+    private int _coins;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Coin"))
         {
-            Coins++;
-            CoinsAmountChanged?.Invoke(Coins);
+            AudioController.Instance.PlaySound("CoinSound");
+
+            _coins++;
+            CoinsAmountChanged?.Invoke(_coins);
             Destroy(collision.gameObject);
         }
     }
