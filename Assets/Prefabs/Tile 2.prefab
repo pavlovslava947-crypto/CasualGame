@@ -179,7 +179,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.80930233, y: 0.80930233}
+    oldSize: {x: 0.9942857, y: 0.9942857}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -209,7 +209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.197304
+      value: -0.29
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.z
@@ -279,7 +279,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.03555279
+      value: -0.172
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.z
@@ -349,7 +349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.06075056
+      value: 0.183
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.z
@@ -419,7 +419,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.21045914
+      value: 0.411
       objectReference: {fileID: 0}
     - target: {fileID: 725080380053209363, guid: 6594bee46b4681c42be408e2d8ecfd70, type: 3}
       propertyPath: m_LocalPosition.z

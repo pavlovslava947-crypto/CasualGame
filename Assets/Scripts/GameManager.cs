@@ -27,14 +27,21 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        _playerController.EscKeyPerformed += OnEscKey;
-        _healthSystem.PlayerDie += OnPlayerDie;
+        if(_playerController && _healthSystem != null)
+        {
+            _playerController.EscKeyPerformed += OnEscKey;
+            _healthSystem.PlayerDie += OnPlayerDie;
+        }
+      
     }
 
     private void OnDisable()
     {
-        _playerController.EscKeyPerformed -= OnEscKey;
-        _healthSystem.PlayerDie -= OnPlayerDie;
+        if (_playerController && _healthSystem != null)
+        {
+            _playerController.EscKeyPerformed -= OnEscKey;
+            _healthSystem.PlayerDie -= OnPlayerDie;
+        }
     }
 
     public float IncreaseTileSpeed()
@@ -71,5 +78,10 @@ public class GameManager : MonoBehaviour
     private void OnPlayerDie()
     {
         Time.timeScale = 0;
+    }
+
+    public void OnExitButton()
+    {
+        Application.Quit();
     }
 }

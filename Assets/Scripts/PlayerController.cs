@@ -70,13 +70,13 @@ public class PlayerController : MonoBehaviour
         if (!_isJumping)
         {
             _col.enabled = false;
-            transform.localScale = new Vector2(1.2f, 1.2f);
+            transform.localScale = new Vector2(0.4f, 0.4f);
             _isJumping = true;
 
             yield return new WaitForSeconds(_jumpColdown);
 
             _col.enabled = true;
-            transform.localScale = new Vector2(1f, 1f);
+            transform.localScale = new Vector2(0.3f, 0.3f);
             _isJumping = false;
 
             _corutine = null;
