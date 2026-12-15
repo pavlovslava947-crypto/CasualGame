@@ -8,8 +8,8 @@ public class HealthSystem : MonoBehaviour
 
     public void Die()
     {
-        Destroy(gameObject, _deathSpeed);
         PlayerDie?.Invoke();
+        Destroy(gameObject, _deathSpeed);
     }
    
 }

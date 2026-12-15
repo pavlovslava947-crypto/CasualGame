@@ -1,21 +1,24 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class TileDeleter : MonoBehaviour
 {
-    private float _deleateSpeed;
+    [SerializeField] private float _distanceAfterTrigger = 25f;
+
+    private TileMover _lastTriggeredTile;
     public event Action TileIsDeleteing;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Ground"))
-        {
-            TileIsDeleteing?.Invoke();
+        TileMover tile = other.GetComponentInParent<TileMover>();
 
-            _deleateSpeed = GameManager.Instance.GetCurrentTileSpeed() * 4;
-            Debug.Log(_deleateSpeed);
-            Destroy(other.gameObject, _deleateSpeed);
-        }
+        if (tile == null || tile == _lastTriggeredTile)
+            return;
+
+        _lastTriggeredTile = tile;
+        TileIsDeleteing?.Invoke();
+
+        float speed = GameManager.Instance.GetCurrentTileSpeed();
+        Destroy(tile.gameObject, _distanceAfterTrigger / speed);
     }
 }
