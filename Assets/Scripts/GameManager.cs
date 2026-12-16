@@ -85,4 +85,17 @@ public class GameManager : MonoBehaviour
     {
         Application.Quit();
     }
+
+    public void SaveCoins(int amount)
+    {
+        PlayerPrefs.SetInt("Coins", amount);
+        PlayerPrefs.Save();
+    }
+
+    public int GetCoins()
+    {
+        int currentCoinsValue = PlayerPrefs.GetInt("Coins", 0);
+
+        return currentCoinsValue;
+    }
 }
